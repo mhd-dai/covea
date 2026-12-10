@@ -1,0 +1,17 @@
+name: Smoke & perf staging (simulé)
+on:
+  workflow_dispatch:
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          python -m app.main &
+          sleep 2
+          curl -fsS http://localhost:8000/ 
+          echo
+          echo "p95=120ms error_rate=0.1% (référence: p95=130ms, 0.2%)"

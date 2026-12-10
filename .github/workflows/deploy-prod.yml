@@ -1,0 +1,15 @@
+name: Deploy production par palier (simulé)
+on:
+  workflow_dispatch:
+    inputs:
+      percentage:
+        description: "Pourcentage de trafic (ex. 5, 25, 50, 100)"
+        required: true
+jobs:
+  rollout:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - run: |
+          echo "Déploiement SIMULÉ en production à ${{ inputs.percentage }}% du trafic"
+          echo "health=OK error_rate=0.1% latency_p95=118ms"

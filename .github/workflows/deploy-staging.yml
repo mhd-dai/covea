@@ -1,0 +1,18 @@
+name: Deploy staging (simulé)
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Branche ou SHA à déployer"
+        default: main
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - run: |
+          echo "Déploiement SIMULÉ en staging du commit $(git rev-parse --short HEAD)"
+          echo "Instances saines : 3/3"
